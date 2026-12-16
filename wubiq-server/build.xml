@@ -57,7 +57,7 @@
 	<target name="compileWar" description="Compiles classes into build dir">
 		<!-- <ant antfile="../wubiq-common/build.xml" inheritall="false" /> -->
 		<!-- <ant antfile="../wubiq-printerjob/build.xml" inheritall="false" /> -->
-		<javac srcdir="${src}" destdir="${war.classes}" includeantruntime="false">
+		<javac srcdir="${src}" destdir="${war.classes}" includeantruntime="false" source="1.8" target="1.8" release="8">
 			<classpath refid="project.classpath" />
 			<classpath location="../wubiq-common/dist/wubiq-common.jar" />
 			<classpath location="../wubiq-common/lib-nondeploy/cglib-nodep-3.1.jar" />
