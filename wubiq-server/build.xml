@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 
-<project name="wubiq-server" basedir="." default="distribute">
+<project name="wubiq-server" basedir="." default="wubiq-server">
 
 	<property name="project" value="wubiq-server" />
 	<property name="dist" value="${basedir}/dist" />
