@@ -19,10 +19,12 @@
 - The build no longer builds wubiq-client and wubiq-installer; `WebContent/wubiq-client.jar` is the 2.7.4 jar and is not rebuilt.
 ### Wubiq-installer
 - The client is installed from a native package per operating system: MSI for 64-bit Windows 10 or later, PKG for macOS, DEB and RPM for Linux. Each package carries its own Java 25 runtime: no Java has to be installed. IzPack and `wubiq-setup.jar` are no longer built.
-- The package registers the client as a service that starts at boot (Windows service `wubiq-client`, launchd daemon `net.sf.wubiq.client-Wubiq`, systemd unit `wubiq-Wubiq`) and adds the configurator to the applications menu.
+- The package registers the client as a service that starts at boot (Windows service `wubiq-client`, launchd daemon `net.sf.wubiq.client-WubiqService`, systemd unit `wubiq-Wubiq`) and adds the configurator to the applications menu.
 - The service updates itself: when wubiq-server offers a package with a higher version, it downloads it and runs the operating system's installer unattended.
 - The configuration is kept outside the installation folder and through updates. An IzPack installation is taken over at the first start: its `wubiq-installer.properties` is imported and its service removed.
 - The packages are not signed.
+- On macOS, opening Wubiq from Applications starts the configurator, and the app has the Wubiq logo as its icon. The service is the program `WubiqService` inside the app.
+- On macOS the configurator asks for the name and password of an administrator when it saves; it is not started with `sudo`.
 ### Wubiq-android-gradle
 - The app has its own copy of the classes it shares with the server (the device table, the protocol names and the polling client) and no longer ships `wubiq-client.jar` and `wubiq-common.jar`; cglib, commons-cli and commons-logging leave the APK.
 
