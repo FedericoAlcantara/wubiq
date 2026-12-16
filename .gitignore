@@ -86,3 +86,7 @@ wubiq-android-gradle/.DS_Store
 /.test-receipt.json
 /.claude/worktrees/
 /.claude/settings.local.json
+
+# Local installer files (signing config, old IzPack build material)
+/wubiq-installer/wubiq-setup.properties
+/wubiq-installer/installation/
