@@ -57,16 +57,16 @@ Depends on: none
    ```
 
 ##### Acceptance criteria
-- [ ] AC-1: the CHANGELOG entry sits under `## Wubiq 2.8.0` › `### Wubiq-installer` and
+- [x] AC-1: the CHANGELOG entry sits under `## Wubiq 2.8.0` › `### Wubiq-installer` and
       carries no issue reference (mechanical — no red test; verified by
       `git diff origin/master...HEAD -- CHANGELOG.md | grep -E '^\+.*\(#[0-9]+\)'` returning nothing)
-- [ ] AC-2: nothing but this application's documentation modified, apart from this issue's
+- [x] AC-2: nothing but this application's documentation modified, apart from this issue's
       spec file (its AC ticks) (mechanical — no red test; verified by
       `git diff --name-only origin/master...HEAD | grep -vE '^CHANGELOG\.md$|^wubiq-installer/.*\.md$|^specs/issue-94-enriched-spec\.md$'`
       returning nothing)
-- [ ] AC-3: `CHANGELOG.md` names the daemon `net.sf.wubiq.client-WubiqService` and carries the two new bullets (mechanical — no red test; verified by `grep -c 'client-Wubiq[^S]' CHANGELOG.md` printing `0`, and `grep -c -E '^- On macOS(, opening Wubiq from Applications starts the configurator| the configurator asks for the name and password of an administrator)' CHANGELOG.md` printing `2`)
-- [ ] AC-4: `wubiq-installer/README.md § Installing` and `§ Uninstalling` name the daemon `net.sf.wubiq.client-WubiqService` (mechanical — no red test; verified by `grep -c 'client-Wubiq[^S]' wubiq-installer/README.md` printing `0`, and `grep -c 'net.sf.wubiq.client-WubiqService.plist' wubiq-installer/README.md` printing `2`)
-- [ ] AC-5: `wubiq-installer/README.md § Configuring` states that the macOS configurator opens from Applications and asks for an administrator when it saves (mechanical — no red test; verified by `grep -c -E 'Applications › Wubiq|on macOS it asks for an administrator when it saves' wubiq-installer/README.md` printing `2`, and `grep -c 'sudo /Applications/Wubiq.app' wubiq-installer/README.md` printing `0`)
+- [x] AC-3: `CHANGELOG.md` names the daemon `net.sf.wubiq.client-WubiqService` and carries the two new bullets (mechanical — no red test; verified by `grep -c 'client-Wubiq[^S]' CHANGELOG.md` printing `0`, and `grep -c -E '^- On macOS(, opening Wubiq from Applications starts the configurator| the configurator asks for the name and password of an administrator)' CHANGELOG.md` printing `2`)
+- [x] AC-4: `wubiq-installer/README.md § Installing` and `§ Uninstalling` name the daemon `net.sf.wubiq.client-WubiqService` (mechanical — no red test; verified by `grep -c 'client-Wubiq[^S]' wubiq-installer/README.md` printing `0`, and `grep -c 'net.sf.wubiq.client-WubiqService.plist' wubiq-installer/README.md` printing `2`)
+- [x] AC-5: `wubiq-installer/README.md § Configuring` states that the macOS configurator opens from Applications and asks for an administrator when it saves (mechanical — no red test; verified by `grep -c -E 'Applications › Wubiq|on macOS it asks for an administrator when it saves' wubiq-installer/README.md` printing `2`, and `grep -c 'sudo /Applications/Wubiq.app' wubiq-installer/README.md` printing `0`)
 
 ##### Green checks
 1. `.claude/scripts/gate.sh` clean (code-issue); `.claude/scripts/suite.sh` — full suite green

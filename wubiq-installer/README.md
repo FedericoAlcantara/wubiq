@@ -40,8 +40,10 @@ The package registers the client as a service that starts at boot, and starts it
 | Operating system | Service | Stop and start |
 |---|---|---|
 | Windows | `wubiq-client` (shown as Wubiq) | `net stop wubiq-client`, `net start wubiq-client` |
-| macOS | launchd daemon `net.sf.wubiq.client-Wubiq` | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist`, `sudo launchctl load /Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist` |
+| macOS | launchd daemon `net.sf.wubiq.client-WubiqService` | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist`, `sudo launchctl load /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist` |
 | Linux | systemd unit `wubiq-Wubiq` | `sudo systemctl stop wubiq-Wubiq`, `sudo systemctl start wubiq-Wubiq` |
+
+On macOS the app holds both programs: opening **Wubiq** from Applications starts the configurator, and the daemon runs `/Applications/Wubiq.app/Contents/MacOS/WubiqService`.
 
 ### Configuring
 
@@ -53,12 +55,12 @@ The service reads `wubiq-installer.properties` from the configuration directory.
 | macOS | `/Library/Application Support/Wubiq` | `/var/log/wubiq.log` |
 | Linux | `/etc/wubiq` | `journalctl -u wubiq-Wubiq` |
 
-Start the configurator as an administrator, set the server addresses, the unique id and the groups, and save. Saving restarts the client.
+Start the configurator, set the server addresses, the unique id and the groups, and save. Saving restarts the client. On Windows and Linux the configurator is started as an administrator; on macOS it asks for an administrator when it saves.
 
 | Operating system | Configurator |
 |---|---|
 | Windows | Start menu › **WubiqConfigurator**, with right click › **Run as administrator** |
-| macOS | `sudo /Applications/Wubiq.app/Contents/MacOS/WubiqConfigurator` |
+| macOS | **Applications › Wubiq**. Saving asks for the name and password of an administrator. |
 | Linux | `sudo /opt/wubiq/bin/WubiqConfigurator` |
 
 Until a server address is saved, the service runs and waits.
@@ -85,7 +87,7 @@ The old installation's folder is not deleted; remove it once the new client prin
 | Operating system | Steps |
 |---|---|
 | Windows | **Settings › Apps**, Wubiq, **Uninstall** |
-| macOS | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist`, then delete that file and `/Applications/Wubiq.app` |
+| macOS | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist`, then delete that file and `/Applications/Wubiq.app` |
 | Debian, Ubuntu | `sudo dpkg -r wubiq` |
 | Fedora, RHEL | `sudo rpm -e wubiq` |
 
