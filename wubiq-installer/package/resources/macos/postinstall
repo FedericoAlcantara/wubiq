@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+
+chown root:wheel "INSTALL_LOCATION"
+chmod a+rX "INSTALL_LOCATION"
+chmod +r "APP_LOCATION/"*.jar
+
+if [ -f "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist" ]
+then
+    /bin/launchctl unload "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist"
+    rm -f "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist"
+fi
+
+exit 0

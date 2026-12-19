@@ -153,13 +153,50 @@ launcher-as-service=false
 	</target>
 
 	<target name="package-macos" depends="stage" if="package.macos">
-		<jpackage type="pkg" os="macos">
-			<options>
-				<arg value="--launcher-as-service" />
-				<arg value="--mac-package-identifier" />
-				<arg value="net.sf.wubiq.client" />
-			</options>
-		</jpackage>
+		<echo file="${package.build}/WubiqService-pkg.properties">main-class=net.sf.wubiq.clients.WubiqLauncher
+arguments=start
+java-options=-Dwubiq.package.type=pkg --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.desktop/javax.print=ALL-UNNAMED --add-opens=java.desktop/sun.print=ALL-UNNAMED
+launcher-as-service=true
+</echo>
+		<exec executable="${jdk.bin}/jpackage" failonerror="true">
+			<arg value="--type" />
+			<arg value="pkg" />
+			<arg value="--name" />
+			<arg value="Wubiq" />
+			<arg value="--app-version" />
+			<arg value="${app.version}" />
+			<arg value="--vendor" />
+			<arg value="Wubiq" />
+			<arg value="--description" />
+			<arg value="Wubiq print client" />
+			<arg value="--input" />
+			<arg value="${package.build}/input" />
+			<arg value="--main-jar" />
+			<arg value="wubiq-installer.jar" />
+			<arg value="--main-class" />
+			<arg value="net.sf.wubiq.clients.WubiqConfigurator" />
+			<arg value="--runtime-image" />
+			<arg value="${package.build}/runtime" />
+			<arg value="--java-options" />
+			<arg value="-Dwubiq.package.type=pkg" />
+			<arg value="--add-launcher" />
+			<arg value="WubiqService=${package.build}/WubiqService-pkg.properties" />
+			<arg value="--resource-dir" />
+			<arg value="${package.dir}/resources/macos" />
+			<arg value="--mac-package-identifier" />
+			<arg value="net.sf.wubiq.client" />
+			<arg value="--dest" />
+			<arg value="${package.build}/out-pkg" />
+			<arg value="--verbose" />
+		</exec>
+		<java classname="net.sf.wubiq.utils.ClientPackages" outputproperty="package.file.pkg" failonerror="true" fork="true">
+			<classpath><fileset dir="${package.build}/input" includes="*.jar" /></classpath>
+			<arg value="pkg" />
+		</java>
+		<move todir="${dist}">
+			<fileset dir="${package.build}/out-pkg" includes="*.pkg" />
+			<mergemapper to="${package.file.pkg}" />
+		</move>
 	</target>
 
 	<target name="package-linux" depends="stage" if="package.linux">
