@@ -1,7 +1,7 @@
 <!-- enriched-spec:start v2 -->
 ## Enriched Spec
 
-**Complexity:** high
+**Complexity:** normal
 
 ### Overview
 On macOS, opening the installed `Wubiq.app` starts the configurator, the service launcher becomes a second program of the same app (`WubiqService`) registered as the launchd daemon, and the app carries the Wubiq logo. The configurator, opened as the logged-in user, saves through the administrator prompt of macOS. Only `wubiq-installer` changes; the Windows and Linux packages stay as they are: their menu entries already open the configurator and their resources already carry icons.
