@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+
+/bin/launchctl bootstrap system "/Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist"
