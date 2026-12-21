@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+
+for daemonPlistFilePath in `/usr/sbin/pkgutil --files net.sf.wubiq.client.services | /usr/bin/grep '\.plist$' | /usr/bin/awk '{print "/"$0}'`
+do
+    daemonPlistFileName="${daemonPlistFilePath#/Library/LaunchDaemons/}"
+    /bin/launchctl bootout "system/${daemonPlistFileName%.plist}"
+done
+
+exit 0

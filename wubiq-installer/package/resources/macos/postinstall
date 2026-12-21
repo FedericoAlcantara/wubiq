@@ -6,7 +6,7 @@ chmod +r "APP_LOCATION/"*.jar
 
 if [ -f "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist" ]
 then
-    /bin/launchctl unload "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist"
+    /bin/launchctl bootout "system/net.sf.wubiq.client-Wubiq"
     rm -f "/Library/LaunchDaemons/net.sf.wubiq.client-Wubiq.plist"
 fi
 

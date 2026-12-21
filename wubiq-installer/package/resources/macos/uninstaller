@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+sudo /bin/launchctl bootout "system/net.sf.wubiq.client-WubiqService"
+sudo rm -f "/Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist"
+
+sudo rm -rf "/Applications/Wubiq.app"
+sudo rm -rf "/Library/Application Support/Wubiq"
