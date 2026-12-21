@@ -95,15 +95,15 @@ This section edits no `CHANGELOG.md` line: the entry for this issue is the bulle
    The row names the plist path: the `bootout` command no longer carries it.
 
 ##### Acceptance criteria
-- [ ] AC-1: the CHANGELOG entry sits under `## Wubiq 2.8.0` › `### Wubiq-installer` and
+- [x] AC-1: the CHANGELOG entry sits under `## Wubiq 2.8.0` › `### Wubiq-installer` and
       carries no issue reference (mechanical — no red test; verified by
       `git diff origin/master...HEAD -- CHANGELOG.md | grep -E '^\+.*\(#[0-9]+\)'` returning nothing)
-- [ ] AC-2: nothing but this application's documentation modified, apart from this issue's
+- [x] AC-2: nothing but this application's documentation modified, apart from this issue's
       spec file (its AC ticks) (mechanical — no red test; verified by
       `git diff --name-only origin/master...HEAD | grep -vE '^CHANGELOG\.md$|^wubiq-installer/.*\.md$|^specs/issue-94-enriched-spec\.md$'`
       returning nothing)
-- [ ] AC-3: `wubiq-installer/README.md § Installing` stops the daemon with `launchctl bootout` and starts it with `launchctl bootstrap`, and no line of the file uses `launchctl load`, nor `launchctl unload` (mechanical — no red test; verified by `grep -c 'sudo launchctl bootstrap system /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist' wubiq-installer/README.md` printing `1`, and `grep -c -E 'launchctl (load|unload)' wubiq-installer/README.md` printing `0`)
-- [ ] AC-4: `wubiq-installer/README.md § Uninstalling` boots the daemon out with `launchctl bootout` and names the plist it deletes (mechanical — no red test; verified by `grep -c 'sudo launchctl bootout system/net.sf.wubiq.client-WubiqService' wubiq-installer/README.md` printing `2`, and `grep -c 'then delete ./Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist. and ./Applications/Wubiq.app.' wubiq-installer/README.md` printing `1`)
+- [x] AC-3: `wubiq-installer/README.md § Installing` stops the daemon with `launchctl bootout` and starts it with `launchctl bootstrap`, and no line of the file uses `launchctl load`, nor `launchctl unload` (mechanical — no red test; verified by `grep -c 'sudo launchctl bootstrap system /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist' wubiq-installer/README.md` printing `1`, and `grep -c -E 'launchctl (load|unload)' wubiq-installer/README.md` printing `0`)
+- [x] AC-4: `wubiq-installer/README.md § Uninstalling` boots the daemon out with `launchctl bootout` and names the plist it deletes (mechanical — no red test; verified by `grep -c 'sudo launchctl bootout system/net.sf.wubiq.client-WubiqService' wubiq-installer/README.md` printing `2`, and `grep -c 'then delete ./Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist. and ./Applications/Wubiq.app.' wubiq-installer/README.md` printing `1`)
 
 ##### Green checks
 1. `.claude/scripts/gate.sh` clean (code-issue); `.claude/scripts/suite.sh` — full suite green

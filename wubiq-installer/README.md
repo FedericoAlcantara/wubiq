@@ -40,7 +40,7 @@ The package registers the client as a service that starts at boot, and starts it
 | Operating system | Service | Stop and start |
 |---|---|---|
 | Windows | `wubiq-client` (shown as Wubiq) | `net stop wubiq-client`, `net start wubiq-client` |
-| macOS | launchd daemon `net.sf.wubiq.client-WubiqService` | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist`, `sudo launchctl load /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist` |
+| macOS | launchd daemon `net.sf.wubiq.client-WubiqService` | `sudo launchctl bootout system/net.sf.wubiq.client-WubiqService`, `sudo launchctl bootstrap system /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist` |
 | Linux | systemd unit `wubiq-Wubiq` | `sudo systemctl stop wubiq-Wubiq`, `sudo systemctl start wubiq-Wubiq` |
 
 On macOS the app holds both programs: opening **Wubiq** from Applications starts the configurator, and the daemon runs `/Applications/Wubiq.app/Contents/MacOS/WubiqService`.
@@ -87,7 +87,7 @@ The old installation's folder is not deleted; remove it once the new client prin
 | Operating system | Steps |
 |---|---|
 | Windows | **Settings › Apps**, Wubiq, **Uninstall** |
-| macOS | `sudo launchctl unload /Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist`, then delete that file and `/Applications/Wubiq.app` |
+| macOS | `sudo launchctl bootout system/net.sf.wubiq.client-WubiqService`, then delete `/Library/LaunchDaemons/net.sf.wubiq.client-WubiqService.plist` and `/Applications/Wubiq.app` |
 | Debian, Ubuntu | `sudo dpkg -r wubiq` |
 | Fedora, RHEL | `sudo rpm -e wubiq` |
 
