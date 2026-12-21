@@ -63,6 +63,7 @@ import net.sf.wubiq.common.ConfigurationKeys;
 import net.sf.wubiq.common.ParameterKeys;
 import net.sf.wubiq.common.PropertyKeys;
 import net.sf.wubiq.enums.AddressStatus;
+import net.sf.wubiq.utils.AdministratorInstall;
 import net.sf.wubiq.utils.ClientPackages;
 import net.sf.wubiq.utils.IOUtils;
 import net.sf.wubiq.utils.InstallerBundle;
@@ -981,10 +982,25 @@ public class WubiqConfigurator {
 				if (propertiesFile == null) {
 					propertiesFile = new File("./" + ConfigurationKeys.INSTALLER_PROPERTIES_FILE_NAME + ".properties");
 				}
-				OutputStream outputStream = new FileOutputStream(propertiesFile);
-				properties.store(outputStream, new Date().toString());
-				outputStream.flush();
-				outputStream.close();
+				if (AdministratorInstall.INSTANCE.isNeeded(propertiesFile)) {
+					File temporaryFile = File.createTempFile("wubiq-installer", ".properties");
+					try {
+						try (OutputStream outputStream = new FileOutputStream(temporaryFile)) {
+							properties.store(outputStream, new Date().toString());
+						}
+						if (!AdministratorInstall.INSTANCE.install(temporaryFile, propertiesFile, InstallerBundle.getMessage("info.administrator_prompt"))) {
+							handleException(new IOException(InstallerBundle.getMessage("error.administrator_refused")));
+							return false;
+						}
+					} finally {
+						temporaryFile.delete();
+					}
+				} else {
+					OutputStream outputStream = new FileOutputStream(propertiesFile);
+					properties.store(outputStream, new Date().toString());
+					outputStream.flush();
+					outputStream.close();
+				}
 				if (!exit) {
 					JOptionPane.showMessageDialog(null, message);
 				}
